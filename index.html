@@ -1,0 +1,166 @@
+Enter file contents here
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ถึงเธอ 🤍</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffdbe8,#fff7fb);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+overflow:hidden;
+padding:20px;
+}
+
+.card{
+background:white;
+max-width:430px;
+width:100%;
+padding:25px;
+border-radius:25px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+text-align:center;
+position:relative;
+z-index:10;
+}
+
+h1{
+color:#ff5b93;
+margin-bottom:15px;
+}
+
+#text{
+white-space:pre-line;
+line-height:1.8;
+color:#444;
+min-height:320px;
+}
+
+button{
+margin-top:20px;
+padding:12px 22px;
+border:none;
+border-radius:30px;
+background:#ff5b93;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+#secret{
+display:none;
+margin-top:20px;
+white-space:pre-line;
+color:#ff5b93;
+font-weight:bold;
+}
+
+.heart{
+position:fixed;
+bottom:-30px;
+font-size:24px;
+animation:float linear forwards;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>💖 ถึงเธอ.. 💖</h1>
+
+<p id="text"></p>
+
+<button onclick="showSecret()">กดรับกำลังใจ 🤍</button>
+
+<div id="secret">
+เค้าอยากให้เธอหายเหนื่อย..
+
+วันนี้มันอาจจะไม่ดีมาก แต่วันต่อไปเค้ามั่นใจว่ามันจะดีที่สุดสำหรับเธอ
+
+เค้าคิดถึงเธอนะครับ
+
+เค้ารักหวายนะะ.. 💓🐰
+</div>
+
+</div>
+
+<script>
+
+const msg=`สำหรับวันนี้เค้าขอโทษนะครับ แล้วก็ขอโทษที่เค้าทำให้เธอรู้สึกเหนื่อย
+
+แต่เค้าอยากบอกเธอว่า การที่เค้ามีเธอแบบนี้ เค้ามีความสุขมาก ๆ
+
+เค้าไม่อยากให้เธอเหนื่อย เค้ามาส่งกำลังใจให้เธอ
+
+เค้าอยากอยู่คอยเป็นกำลังใจเธอแบบนี้ตลอด ๆ
+
+ส่วนข้อผิดพลาดในวันนี้ เค้าขอแก้ไขปรับปรุงตัวเองนะครับ
+
+เค้าจะพยายามเข้าใจเธอให้มากขึ้น แล้วก็จะรอเธออยู่นิ่ง ๆ
+
+เค้าจะไม่ดื้ออีกแล้ว
+
+วันเกิดเค้าที่กำลังจะถึงนี้ ของขวัญที่ดีที่สุดสำหรับเค้าคือเธอนะครับ
+
+อยู่เป็นของขวัญวันเกิดให้เค้านะครับ 💓🌻🐰`;
+
+let i=0;
+
+function type(){
+if(i<msg.length){
+document.getElementById("text").innerHTML+=msg.charAt(i);
+i++;
+setTimeout(type,30);
+}
+}
+
+type();
+
+function showSecret(){
+document.getElementById("secret").style.display="block";
+}
+
+function heart(){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML=["🤍","💖","🌸","💕"][Math.floor(Math.random()*4)];
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(4+Math.random()*4)+"s";
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},8000);
+}
+
+setInterval(heart,350);
+
+</script>
+
+</body>
+  </html>
